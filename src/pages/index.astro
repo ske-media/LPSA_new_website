@@ -1,4 +1,42 @@
 ---
-import Home from '../views/Home.astro';
+import '../styles/base.css';
+import '@fontsource/dm-sans/latin-400.css';
+import '@fontsource/dm-sans/latin-500.css';
+import '@fontsource/manrope/latin-300.css';
+import manrope300 from '@fontsource/manrope/files/manrope-latin-300-normal.woff2?url';
+import dmSans400 from '@fontsource/dm-sans/files/dm-sans-latin-400-normal.woff2?url';
+import Logo from '../components/Logo.astro';
+const title='La Plonge s’Adapte a fermé ses portes';
+const description='Malgré tous nos efforts, la SARL La Plonge s’Adapte a fermé ses portes. Merci à toutes celles et ceux qui nous ont fait confiance.';
 ---
-<Home lang="fr" />
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>{title}</title><meta name="description" content={description} />
+    <link rel="canonical" href={Astro.site} />
+    <meta property="og:type" content="website" /><meta property="og:title" content={title} /><meta property="og:description" content={description} /><meta property="og:locale" content="fr_FR" />
+    <meta property="og:image" content={new URL('/brand/plonge/og.png',Astro.site)} /><meta name="twitter:card" content="summary_large_image" />
+    <link rel="preload" href={manrope300} as="font" type="font/woff2" crossorigin /><link rel="preload" href={dmSans400} as="font" type="font/woff2" crossorigin />
+    <meta name="theme-color" content="#04151f" />
+    <link rel="icon" href="/brand/plonge/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/brand/plonge/apple-touch-icon.png" />
+  </head>
+  <body>
+    <main class="notice-page">
+      <article class="notice">
+        <div class="fade" style="--d:.1s"><Logo id="lg" variant="vertical" /></div>
+        <div class="rule fade" style="--d:.5s" aria-hidden="true"></div>
+        <p class="eyebrow fade" style="--d:.8s">Annonce</p>
+        <h1 class="fade" style="--d:1s">La Plonge s’Adapte <em>a fermé ses portes.</em></h1>
+        <div class="body fade" style="--d:1.6s">
+          <p>Malgré tous nos efforts, <strong>la SARL La Plonge s’Adapte a fermé ses portes</strong> et a cessé son activité.</p>
+          <p>Nous remercions sincèrement nos clients, nos partenaires et les organisateurs d’événements qui nous ont fait confiance, ainsi que toute notre équipe, qui a fait vivre ce projet avec courage et engagement.</p>
+          <p>Ce fut un honneur de faire vivre le réemploi à vos côtés.</p>
+        </div>
+        <p class="signature fade" style="--d:2.2s">L’équipe de La Plonge s’Adapte<span>Neydens, Haute-Savoie</span></p>
+        <p class="translation fade" style="--d:2.6s" lang="en">Despite all our efforts, La Plonge s’Adapte has closed its doors. Thank you to everyone who placed their trust in us.</p>
+      </article>
+    </main>
+  </body>
+</html>
